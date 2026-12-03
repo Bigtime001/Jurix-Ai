@@ -1,0 +1,781 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #182d25;
+  background: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.app {
+  overflow-x: hidden;
+}
+
+.navbar {
+  height: 86px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  color: #153f30;
+  white-space: nowrap;
+}
+
+.logo-icon {
+  margin-right: 5px;
+}
+
+.nav-links,
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a,
+.login-link {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover,
+.login-link:hover {
+  color: #31805c;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s ease;
+  text-align: center;
+}
+
+.btn-green {
+  background: #164b36;
+  color: white;
+  padding: 13px 22px;
+}
+
+.btn-green:hover {
+  background: #256b4d;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid #cbd6ce;
+  color: #164b36;
+  background: white;
+}
+
+.btn-outline:hover {
+  background: #f2f7f3;
+}
+
+.btn-large {
+  padding: 17px 25px;
+}
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 45px;
+  padding: 85px 7%;
+  background: linear-gradient(115deg, #ffffff 50%, #f3f7f3);
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 650px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #28764f;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 4.5vw, 66px);
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -1.5px;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: #28764f;
+}
+
+.hero-description {
+  color: #65736a;
+  line-height: 1.9;
+  font-size: 16px;
+  max-width: 510px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.jurisdiction-info {
+  margin-top: 65px;
+}
+
+.jurisdiction-info p {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: #7c8980;
+  margin-bottom: 18px;
+}
+
+.jurisdiction-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+  color: #344d3f;
+  font-weight: 600;
+}
+
+.hero-visual {
+  flex: 1;
+  max-width: 610px;
+  min-width: 0;
+}
+
+.laptop {
+  width: 100%;
+  filter: drop-shadow(0 25px 28px rgba(10, 45, 25, 0.12));
+}
+
+.laptop-screen {
+  display: flex;
+  height: 345px;
+  border: 9px solid #25352e;
+  border-radius: 14px 14px 5px 5px;
+  background: white;
+  overflow: hidden;
+}
+
+.mock-sidebar {
+  width: 32%;
+  background: #f2f6f2;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-size: 10px;
+  color: #58695d;
+}
+
+.mock-sidebar strong {
+  color: #164b36;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.mock-chat {
+  flex: 1;
+  min-width: 0;
+}
+
+.mock-topbar {
+  padding: 17px;
+  border-bottom: 1px solid #edf0ed;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mock-chat-content {
+  text-align: center;
+  padding: 52px 15px 15px;
+}
+
+.mock-badge {
+  font-size: 10px;
+  color: #28764f;
+  font-weight: 700;
+}
+
+.mock-chat-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  margin: 13px 0;
+}
+
+.mock-chat-content p {
+  font-size: 10px;
+  color: #89958c;
+}
+
+.mock-input {
+  margin: 35px auto 12px;
+  border: 1px solid #e3e9e3;
+  border-radius: 7px;
+  padding: 13px;
+  text-align: left;
+  font-size: 10px;
+  color: #9ba69c;
+  display: flex;
+  justify-content: space-between;
+}
+
+.mock-input span {
+  color: #164b36;
+}
+
+.mock-chat-content small {
+  color: #7c8980;
+  font-size: 9px;
+}
+
+.laptop-base {
+  width: 108%;
+  height: 15px;
+  background: linear-gradient(#d6dcd8, #9ba8a0);
+  margin-left: -4%;
+  border-radius: 3px 3px 40% 40%;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 35px;
+  padding: 65px 7%;
+  border-top: 1px solid #edf0ed;
+}
+
+.feature-icon {
+  font-size: 28px;
+  color: #28764f;
+  margin-bottom: 18px;
+}
+
+.feature h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.feature p {
+  color: #78867b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+  color: #88958a;
+  border-top: 1px solid #edf0ed;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    gap: 25px;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .navbar {
+    height: 72px;
+    padding: 0 6%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .nav-actions {
+    gap: 12px;
+  }
+
+  .login-link {
+    font-size: 12px;
+  }
+
+  .nav-actions .btn {
+    padding: 11px 13px;
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 85px 6% 70px;
+    display: block;
+    background: linear-gradient(#ffffff, #f5f8f5);
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 9vw, 48px);
+    letter-spacing: -1px;
+    line-height: 1.22;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .hero-buttons {
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .hero-buttons .btn {
+    padding: 15px 14px;
+    font-size: 12px;
+  }
+
+  /* Hide laptop mockup on mobile */
+  .hero-visual {
+    display: none;
+  }
+
+  .jurisdiction-info {
+    margin-top: 55px;
+  }
+
+  .jurisdiction-list {
+    gap: 14px 20px;
+    font-size: 12px;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px 22px;
+    padding: 50px 6%;
+  }
+
+  .feature h3 {
+    font-size: 13px;
+  }
+
+  .feature p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* This is the account creation page */
+
+.signup-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8faf8;
+}
+
+.signup-header {
+  height: 76px;
+  padding: 0 7%;
+  background: #fff;
+  border-bottom: 1px solid #e8eee9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.signup-back {
+  color: #53695a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.signup-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px;
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  padding: 38px;
+  border: 1px solid #e7ede8;
+  border-radius: 14px;
+  box-shadow: 0 12px 45px rgba(20, 60, 35, 0.05);
+}
+
+.signup-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: #e9f3ec;
+  color: #164b36;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  margin-bottom: 22px;
+}
+
+.signup-card h1 {
+  font-family: 'Playfair Display', serif;
+  color: #183e2d;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.signup-subtitle {
+  color: #77867a;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.signup-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-card label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #31483a;
+  margin-bottom: 9px;
+}
+
+.signup-card input {
+  width: 100%;
+  height: 47px;
+  border: 1px solid #dce5de;
+  border-radius: 7px;
+  padding: 0 13px;
+  margin-bottom: 20px;
+  font-family: inherit;
+  font-size: 13px;
+  background: #fff;
+  color: #183e2d;
+  outline: none;
+}
+
+.signup-card input:focus {
+  border-color: #28764f;
+  box-shadow: 0 0 0 3px rgba(40, 118, 79, 0.09);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 65px;
+}
+
+.password-field button {
+  position: absolute;
+  right: 13px;
+  top: 15px;
+  border: none;
+  background: transparent;
+  color: #28764f;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signup-submit {
+  width: 100%;
+  height: 49px;
+  background: #164b36;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.signup-submit:hover {
+  background: #256b4d;
+}
+
+.signup-message {
+  color: #a33c3c;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.signup-login {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #718075;
+}
+
+.signup-login a {
+  color: #164b36;
+  font-weight: 700;
+}
+
+.signup-terms {
+  text-align: center;
+  font-size: 11px;
+  color: #96a198;
+  line-height: 1.7;
+  margin-top: 25px;
+}
+
+.signup-footer {
+  background: #f8faf8;
+}
+
+@media (max-width: 600px) {
+  .signup-header {
+    padding: 0 6%;
+  }
+
+  .signup-main {
+    padding: 30px 16px;
+    align-items: flex-start;
+  }
+
+  .signup-card {
+    padding: 28px 22px;
+  }
+
+  .signup-card h1 {
+    font-size: 27px;
+  }
+}
+
+
+/* This is the login page */
+
+.login-password-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.login-password-label label {
+  margin-bottom: 0;
+}
+
+.login-password-label a {
+  font-size: 12px;
+  color: #28764f;
+  font-weight: 600;
+}
+
+.login-password-label a:hover {
+  text-decoration: underline;
+}
+
+
+/* this is for the password validation */
+
+.password-error {
+  color: #d43c3c;
+  font-size: 12px;
+  margin-top: -12px;
+  margin-bottom: 18px;
+}
+
+.password-success {
+  color: #218653;
+  font-size: 12px;
+  margin-top: -12px;
+  margin-bottom: 18px;
+}
+
+.signup-submit:disabled {
+  background: #aabbb0;
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+}
+
+.signup-submit:disabled:hover {
+  background: #aabbb0;
+}
+
+
+/* for email verification */
+
+.verify-card {
+  text-align: center;
+}
+
+.verify-card .signup-icon {
+  margin: 0 auto 22px;
+}
+
+.verify-card .signup-subtitle {
+  line-height: 1.9;
+}
+
+.verify-card .signup-subtitle strong {
+  color: #164b36;
+  overflow-wrap: anywhere;
+}
+
+.verify-card form {
+  text-align: left;
+}
+
+.verify-card .verification-input {
+  height: 60px;
+  font-size: 26px;
+  letter-spacing: 12px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.resend-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #164b36;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.resend-link:hover {
+  text-decoration: underline;
+}
+
+/* this is for the verification timer */
+
+.resend-timer {
+  color: #777;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.verification-success {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.verification-success h2 {
+  color: #218653;
+  margin-bottom: 12px;
+}
+
+.verification-success p {
+  margin-bottom: 25px;
+  color: #666;
+}
+
+.verification-success .signup-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 55px;
+  padding: 12px 20px;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+.recovery-link {
+  appearance: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline-offset: 4px;
+  padding: 8px 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #23734d;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.recovery-link:hover:not(:disabled) {
+  color: #174b37;
+  text-decoration: underline;
+}
+
+.recovery-link:disabled {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #8b9b92;
+  font-weight: 500;
+  cursor: default;
+  opacity: 1;
+}
