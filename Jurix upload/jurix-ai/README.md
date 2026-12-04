@@ -1,4 +1,4 @@
-# Jurix AI — Welcome Page
+# Jurix AI  Welcome Page
 
 Frontend-only React + Vite welcome page. No backend is required.
 
