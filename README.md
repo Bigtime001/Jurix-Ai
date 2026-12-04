@@ -4,6 +4,12 @@
 
 Jurix AI is an AI-powered legal research and learning platform designed for law students, lawyers and legal researchers. It specialises in Nigerian law while supporting questions from other legal jurisdictions.
 
+## Live Demo
+
+[Try Jurix AI](https://jurix-ai-jurix-ai.vercel.app/)
+
+Note: The backend is hosted on Render's free tier, so the initial request might take a minute or two to load.
+
 ## Features
 
 - User authentication and email verification.
