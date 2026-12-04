@@ -1,12 +1,12 @@
 import os
-import smtplib
+import httpx
+import logging
 import secrets
 import hashlib
 import hmac
 import time
 
 from pathlib import Path
-from email.message import EmailMessage
 from threading import Lock
 from html import escape
 
@@ -237,8 +237,9 @@ def logout(request: Request, response: Response):
 env_path = Path(__file__).resolve().parent / ".env"
 load_dotenv(dotenv_path=env_path)
 
-EMAIL_ADDRESS = os.getenv("EMAIL_ADDRESS")
-EMAIL_APP_PASSWORD = os.getenv("EMAIL_APP_PASSWORD")
+BREVO_API_KEY = os.getenv("BREVO_API_KEY")
+BREVO_SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL")
+BREVO_SENDER_NAME = os.getenv("BREVO_SENDER_NAME", "Jurix AI")
 
 
 # Password hashing
@@ -307,20 +308,15 @@ def get_user(email):
 def send_email(recipient, code, recovery=False):
     heading = "Reset your password" if recovery else "Verify your email address"
     intro = ("Enter the code below to reset your Jurix AI password." if recovery else "Welcome to Jurix AI! Enter the verification code below to confirm your email address and continue setting up your account.")
-    if not EMAIL_ADDRESS or not EMAIL_APP_PASSWORD:
+    if not BREVO_API_KEY or not BREVO_SENDER_EMAIL:
+        logging.getLogger(__name__).error("Brevo credentials not configured")
         raise RuntimeError("Email credentials not configured")
 
     safe_code = escape(code)
     display_code = f"{safe_code[:3]} {safe_code[3:]}"
 
-    message = EmailMessage()
-
-    message["Subject"] = f"{heading} | Jurix AI"
-    message["From"] = f"Jurix AI <{EMAIL_ADDRESS}>"
-    message["To"] = recipient
-
     # Plain-text fallback for email clients
-    message.set_content(
+    text_content = (
         f"{heading}\n\n"
         f"Your verification code is: {code}\n\n"
         "This code expires in 10 minutes.\n\n"
@@ -517,13 +513,26 @@ def send_email(recipient, code, recovery=False):
     </html>
     """
 
-    message.add_alternative(html_content, subtype="html")
+    try:
+        response = httpx.post(
+            "https://api.brevo.com/v3/smtp/email",
+            headers={"api-key": BREVO_API_KEY, "accept": "application/json"},
+            json={
+                "sender": {"name": BREVO_SENDER_NAME, "email": BREVO_SENDER_EMAIL},
+                "to": [{"email": recipient}],
+                "subject": f"{heading} | Jurix AI",
+                "htmlContent": html_content,
+                "textContent": text_content,
+            },
+            timeout=15.0,
+        )
+    except httpx.RequestError as error:
+        logging.getLogger(__name__).error("Brevo connection failed: %s", type(error).__name__)
+        raise RuntimeError("Email provider unavailable") from error
 
-    with smtplib.SMTP_SSL(
-        "smtp.gmail.com", 465, timeout=15
-    ) as smtp:
-        smtp.login(EMAIL_ADDRESS, EMAIL_APP_PASSWORD)
-        smtp.send_message(message)
+    if response.status_code != 201:
+        logging.getLogger(__name__).error("Brevo email rejected: HTTP %s", response.status_code)
+        raise RuntimeError("Email provider rejected the request")
 
 
 # Home endpoint
